@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPC 同行社新加坡 × Knock｜Vol.03 增长专场筹备页</title>
+<style>
+  :root {
+    --bg: #F8F8F6;
+    --surface: #FFFFFF;
+    --ink: #111111;
+    --muted: #666662;
+    --line: #E5E5DF;
+    --accent: #009965;
+    --accent-soft: #E6F5EE;
+    --warn: #B45309;
+    --warn-soft: #FEF3C7;
+    --radius: 16px;
+    --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sticky Top Nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(248, 248, 246, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color .15s;
+  }
+  .nav a:hover { color: var(--ink); }
+
+  /* Main Container */
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 40px 20px 88px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 40px 38px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 5px;
+    background: var(--accent);
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+  }
+  .pill.green { background: var(--accent-soft); color: var(--accent); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .pill.gray { background: #F0F0EC; color: var(--muted); }
+
+  .hero h1 {
+    font-size: clamp(28px, 4.2vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 720px;
+  }
+
+  .kpi-grid {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+  }
+  .kpi-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Section Styling */
+  section {
+    margin-top: 44px;
+    scroll-margin-top: 76px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .sec-title h2 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sec-note {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: #FAFAF8;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .mono { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+
+  /* Two-part flow banner */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .flow-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+  .flow-box.hi { border-left: 4px solid var(--accent); }
+  .flow-box.local { border-left: 4px solid var(--ink); }
+  .flow-box h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .flow-box p {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* Guest Grid */
+  .guest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .guest-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .guest-card.open {
+    border-style: dashed;
+    border-color: var(--accent);
+    background: #FAFEFC;
+  }
+  .guest-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .guest-idx {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .guest-name { font-size: 16px; font-weight: 700; }
+  .guest-meta { font-size: 13px; color: var(--muted); }
+
+  /* Action Checklist */
+  .todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .todo-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #FCFCFA;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .todo-left { display: flex; align-items: flex-start; gap: 10px; }
+  .todo-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid #BDBDB5;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+  .todo-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* Poster Gallery */
+  .poster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .poster-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .poster-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+  }
+  .poster-img-wrap {
+    aspect-ratio: 1 / 1;
+    background: #F2F2EE;
+    cursor: zoom-in;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .poster-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .poster-body {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .poster-title {
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .poster-desc { font-size: 13px; color: var(--muted); }
+
+  /* Copy Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .tab-btn.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .copy-panel { display: none; }
+  .copy-panel.active { display: block; }
+  .copy-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .copy-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--accent); color: #fff; }
+  pre.copy-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.75;
+    background: #FAFAF8;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    color: var(--ink);
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(12, 12, 14, 0.86);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: min(92vw, 860px);
+    max-height: 90vh;
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 26px 22px; }
+    .card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>OPC 新加坡 × Knock · Vol.03 筹备页</span>
+    </div>
+    <nav class="nav">
+      <a href="#overview">概览</a>
+      <a href="#agenda">议程</a>
+      <a href="#guests">嘉宾 (3/4)</a>
+      <a href="#tasks">待办分工</a>
+      <a href="#posters">封面选稿</a>
+      <a href="#copy">Luma 文案</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section id="overview" class="hero" style="margin-top:0">
+    <div class="hero-meta">
+      <span class="pill green">VOL.03 · GROWTH EDITION</span>
+      <span class="pill gray">最后更新：2026-12-11</span>
+    </div>
+    <h1>OPC AI Builders Meetup SG <span>增长专场</span></h1>
+    <p class="hero-desc">
+      承接 Vol.02（实到 18 人、11 个真实 AI 项目）大家最集中的痛点——「产品做出来了，但怎么获客与增长」。
+      本期由 <strong>OPC 同行社新加坡 × Knock</strong> 联合主办，首次采用 <strong>新加坡线下 + 国内飞书会议线上</strong> 双端联动。
+    </p>
+
+    <div class="kpi-grid">
+      <div>
+        <div class="kpi-label">Date / 时间</div>
+        <div class="kpi-val">2026.12.26（周六）</div>
+        <div class="kpi-sub">希望下午，视场地可能改上午</div>
+      </div>
+      <div>
+        <div class="kpi-label">Format / 形式</div>
+        <div class="kpi-val">新加坡线下 + 国内飞书</div>
+        <div class="kpi-sub">中文为主（Mandarin-first）</div>
+      </div>
+      <div>
+        <div class="kpi-label">Co-Hosts / 联合主办</div>
+        <div class="kpi-val">OPC 新加坡 × Knock</div>
+        <div class="kpi-sub">待补 Knock 原始 Logo</div>
+      </div>
+      <div>
+        <div class="kpi-label">Venue / 场地支持</div>
+        <div class="kpi-val">HaoHaoGuo × dada consultants</div>
+        <div class="kpi-sub">新加坡线下场地确认中</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENDA -->
+  <section id="agenda">
+    <div class="sec-head">
+      <div class="sec-title">
+        <span class="sec-num">01</span>
+        <h2>活动结构与建议议程</h2>
+      </div>
+      <span class="sec-note">暂按下午 14:00–17:30 排；若改上午场整体平移至 09:30–13:00</span>
+    </div>
+
+    <div class="flow-grid">
+      <div class="flow-box hi">
+        <h3>Part 1｜增长实战分享（线上 + 线下同步）</h3>
+        <p>4 位一线嘉宾主题分享 + Q&A，新加坡线下与国内飞书会议同步进行，1.5–2 小时高密度干货不拖沓。</p>
+      </div>
+      <div class="flow-box local">
+        <h3>Part 2｜新加坡线下专属：增长诊所 + 社交</h3>
+        <p>线上体面收尾后，新加坡现场茶歇 + 3 位本地 Builder 带真实增长卡点上台拆解 + 自由交流。</p>
+      </div>
+    </div>
+
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>时段（参考）</th>
+            <th>环节</th>
+            <th>参与端</th>
+            <th>节奏与执行要点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">14:00–14:30</td>
+            <td><strong>签到 / 线上联调</strong></td>
+            <td><span class="pill gray">新加坡线下</span></td>
+            <td>预留 30 分钟开场缓冲；签到区分 Luma 报名与直接到场；测试飞书投屏与现场麦克风收音（线上 14:20 开放入会）。</td>
+          </tr>
+          <tr>
+            <td class="mono">14:30–14:40</td>
+            <td><strong>开场白</strong></td>
+            <td><span class="pill green">线上 + 线下</span></td>
+            <td>OPC × Knock 介绍 + Vol.02 回顾引出「增长」主题 + 致谢场地支持 + 介绍 4 位嘉宾。</td>
+          </tr>
+          <tr>
+            <td class="mono">14:40–16:20</td>
+            <td><strong>4 位嘉宾实战分享</strong></td>
+            <td><span class="pill green">线上 + 线下</span></td>
+            <td>每人 <strong>20 分钟分享 + 5 分钟 Q&A</strong>。优先安排新加坡线下嘉宾开场热场，国内嘉宾通过飞书会议连线。</td>
+          </tr>
+          <tr>
+            <td class="mono">16:20–16:35</td>
+            <td><strong>线上收尾 / 线下茶歇</strong></td>
+            <td><span class="pill warn">分流节点</span></td>
+            <td>线上合影截屏、贴社群入口后结束；线下进入茶歇社交。</td>
+          </tr>
+          <tr>
+            <td class="mono">16:35–17:15</td>
+            <td><strong>线下「增长诊所」</strong></td>
+            <td><span class="pill gray">仅新加坡线下</span></td>
+            <td>3 位本地 Builder 带真实产品和增长卡点上台，每人 10 分钟展示 + 3 分钟现场集体出主意（无需 PPT）。</td>
+          </tr>
+          <tr>
+            <td class="mono">17:15–17:30</td>
+            <td><strong>OPC 平台体验 & 合影</strong></td>
+            <td><span class="pill gray">仅新加坡线下</span></td>
+            <td>视平台上线进度留 10 分钟现场体验；大合影并提醒群内核对署名与项目链接。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- GUESTS -->
+  <section id="guests">
+    <div class="sec-head">
+      <div class="sec-title">
+        <span class="sec-num">02</span>
+        <h2>嘉宾席位（已邀 3 / 目标 4）</h2>
+      </div>
+      <span class="sec-note">双方对齐后补充：姓名、线上/线下、增长细分方向与简介</span>
+    </div>
+
+    <div class="guest-grid">
+      <div class="guest-card">
+        <div class="guest-top">
+          <span class="guest-idx">SPEAKER 01</span>
+          <span class="pill green">已邀 · 待填方向</span>
+        </div>
+        <div class="guest-name">新加坡线下嘉宾</div>
+        <div class="guest-meta">待补充：姓名 / 增长主题 / 一句话简介</div>
+      </div>
+      <div class="guest-card">
+        <div class="guest-top">
+          <span class="guest-idx">SPEAKER 02</span>
+          <span class="pill green">已邀 · 待填方向</span>
+        </div>
+        <div class="guest-name">嘉宾 #2</div>
+        <div class="guest-meta">待补充：姓名 / 线下或飞书线上 / 增长主题</div>
+      </div>
+      <div class="guest-card">
+        <div class="guest-top">
+          <span class="guest-idx">SPEAKER 03</span>
+          <span class="pill green">已邀 · 待填方向</span>
+        </div>
+        <div class="guest-name">嘉宾 #3</div>
+        <div class="guest-meta">待补充：姓名 / 线下或飞书线上 / 增长主题</div>
+      </div>
+      <div class="guest-card open">
+        <div class="guest-top">
+          <span class="guest-idx">SPEAKER 04</span>
+          <span class="pill warn">招募中</span>
+        </div>
+        <div class="guest-name">第 4 位增长实战嘉宾</div>
+        <div class="guest-meta">欢迎推荐：内容获客 / 冷启动 / 出海分发 / 商业变现方向</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TASKS -->
+  <section id="tasks">
+    <div class="sec-head">
+      <div class="sec-title">
+        <span class="sec-num">03</span>
+        <h2>近期对齐与倒排清单（12/11 → 12/26）</h2>
+      </div>
+      <span class="sec-note">距活动日 15 天，前 3 项最优先</span>
+    </div>
+
+    <div class="card todo-list">
+      <div class="todo-item">
+        <div class="todo-left">
+          <span class="todo-box"></span>
+          <div><strong>敲定封面风格 + 补上 Knock 原始 Logo</strong>（选定下方 A/B/C 任一版后立即合成终稿）</div>
+        </div>
+        <div class="todo-right">
+          <span class="pill warn">优先</span>
+          <span class="pill gray">OPC + Knock</span>
+        </div>
+      </div>
+      <div class="todo-item">
+        <div class="todo-left">
+          <span class="todo-box"></span>
+          <div><strong>确认 12/26 具体时段（上午还是下午）与活动语言（中文为主）</strong></div>
+        </div>
+        <div class="todo-right">
+          <span class="pill warn">12/13 前</span>
+          <span class="pill gray">OPC + 场地支持</span>
+        </div>
+      </div>
+      <div class="todo-item">
+        <div class="todo-left">
+          <span class="todo-box"></span>
+          <div><strong>补齐第 4 位嘉宾，并确定 4 位嘉宾的具体增长细分方向</strong>（避免内容讲重）</div>
+        </div>
+        <div class="todo-right">
+          <span class="pill warn">12/14 前</span>
+          <span class="pill gray">OPC + Knock</span>
+        </div>
+      </div>
+      <div class="todo-item">
+        <div class="todo-left">
+          <span class="todo-box"></span>
+          <div><strong>上线 Luma 页面（新加坡线下）+ 建立飞书会议预约（国内线上）</strong>，启动双端多轮宣发</div>
+        </div>
+        <div class="todo-right">
+          <span class="pill gray">12/14–12/22</span>
+          <span class="pill gray">双方同步</span>
+        </div>
+      </div>
+      <div class="todo-item">
+        <div class="todo-left">
+          <span class="todo-box"></span>
+          <div><strong>线上嘉宾 10 分钟飞书彩排测麦 + 群发完整分享议程</strong>（降 no-show 最关键一步）</div>
+        </div>
+        <div class="todo-right">
+          <span class="pill gray">12/23–12/24</span>
+          <span class="pill gray">全体嘉宾</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSTERS -->
+  <section id="posters">
+    <div class="sec-head">
+      <div class="sec-title">
+        <span class="sec-num">04</span>
+        <h2>封面视觉选稿（点击可放大）</h2>
+      </div>
+      <span class="sec-note">选定风格并收到 Knock 原始 Logo 后，将把顶部更新为「联合主办：OPC × Knock」</span>
+    </div>
+
+    <div class="poster-grid">
+      <div class="poster-card">
+        <div class="poster-img-wrap" onclick="openLightbox('assets/cover-A.png')">
+          <img src="assets/cover-A.png" alt="方案 A 极简杂志风">
+        </div>
+        <div class="poster-body">
+          <div class="poster-title">
+            <span>方案 A · 极简杂志风</span>
+            <span class="pill green">推荐</span>
+          </div>
+          <div class="poster-desc">暖白网格 + 翡翠绿主题色，干净高级；以后可固定骨架、每期换一个主题色。</div>
+        </div>
+      </div>
+
+      <div class="poster-card">
+        <div class="poster-img-wrap" onclick="openLightbox('assets/cover-B.png')">
+          <img src="assets/cover-B.png" alt="方案 B 暗夜科技风">
+        </div>
+        <div class="poster-body">
+          <div class="poster-title">
+            <span>方案 B · 暗夜科技风</span>
+            <span class="pill gray">硬核</span>
+          </div>
+          <div class="poster-desc">炭黑极光 + 薄荷绿，在 Luma 白色页面里对比度最强，底部白条稳托 Logo。</div>
+        </div>
+      </div>
+
+      <div class="poster-card">
+        <div class="poster-img-wrap" onclick="openLightbox('assets/cover-C.png')">
+          <img src="assets/cover-C.png" alt="方案 C 高级手绘降噪版">
+        </div>
+        <div class="poster-body">
+          <div class="poster-title">
+            <span>方案 C · 手绘降噪版</span>
+            <span class="pill gray">延续感</span>
+          </div>
+          <div class="poster-desc">延续 Vol.02 卡片松弛感，去掉荧光撞色，改用米白纸感 + 克莱因蓝 + 暖琥珀黄。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COPYWRITING -->
+  <section id="copy">
+    <div class="sec-head">
+      <div class="sec-title">
+        <span class="sec-num">05</span>
+        <h2>Luma & 社群宣发文案（草稿）</h2>
+      </div>
+      <span class="sec-note">标 [待定] 处等场地时间确定后直接替换</span>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('luma', this)">Luma 活动正文</button>
+        <button class="tab-btn" onclick="switchTab('questions', this)">Luma 报名 5 题</button>
+        <button class="tab-btn" onclick="switchTab('wechat', this)">社群招募短文案</button>
+      </div>
+
+      <div id="tab-luma" class="copy-panel active">
+        <div class="copy-bar">
+          <span class="sec-note">标题：<strong>OPC同行社 AI Builders Meetup SG Vol.03｜增长专场</strong></span>
+          <button class="copy-btn" onclick="copyText('text-luma', this)">一键复制</button>
+        </div>
+<pre id="text-luma" class="copy-text">独立创造，并肩同行。
+
+上个月的 Vol.02，新加坡 18 位 AI Builder 坐在一起，一口气展示了 11 个真实项目——从程序员数据分析、量化策略评测、个人 IP 内容工作台，到代码视频引擎、AI 陪伴硬件。
+
+聊了三个半小时，大家不约而同卡在同一个地方：
+产品已经用 AI 做出来了，但怎么让第一批用户看见、怎么冷启动、怎么做出可持续增长？
+
+所以 Vol.03，我们只聊一件事：增长（Growth）。
+
+本期由 OPC 同行社新加坡 × Knock 联合主办，首次尝试「新加坡线下 + 国内线上（飞书会议）」双端联动。我们邀请了 4 位正在一线做 AI 产品与增长实战的嘉宾（含新加坡线下嘉宾与国内连线嘉宾），不讲空泛方法论，只拆真实踩过的坑和跑通的路径。
+
+---
+
+本期安排
+
+Part 1｜增长实战分享（新加坡线下 + 国内飞书会议同步）
+- 4 位实战嘉宾主题分享 + 现场 Q&A
+- 方向覆盖内容获客、产品冷启动、社媒分发与商业化探索（具体议题持续更新中）
+
+Part 2｜新加坡线下专属：增长诊所 + 自由交流
+- 3–4 位本地 Builder 带着自己的产品和真实增长卡点上台，现场拆解、互相出主意
+- 自由交流与链接，认识同样在动手做产品、做增长的同行
+
+---
+
+Event Details
+
+- 时间：2026 年 12 月 26 日（周六）[待定：具体时段确认后第一时间更新]（SGT）
+- 形式：新加坡线下为主 + 国内飞书会议同步连线
+- 语言：中文为主（Mandarin-first）
+- 费用：免费
+- 报名：申请审核制（满额开启候补；通过审核后将在确认邮件中收到入群方式）
+
+---
+
+联合主办：OPC 同行社新加坡 × Knock
+场地支持：HaoHaoGuo × dada consultants
+
+独立创造，并肩同行。</pre>
+      </div>
+
+      <div id="tab-questions" class="copy-panel">
+        <div class="copy-bar">
+          <span class="sec-note">延续 Vol.02 结构，适配增长专场</span>
+          <button class="copy-btn" onclick="copyText('text-questions', this)">一键复制</button>
+        </div>
+<pre id="text-questions" class="copy-text">1. 你目前主要的身份 / 角色是？（单选 · 必填）
+   选项：学生 / 创业者·Founder / 创作者·自媒体 / 产品·运营·设计 / 研发·工程师 / 研究·学术工作 / 独立开发者·OPC / 其他
+
+2. 你目前正在做的 AI 项目或方向是什么？处于什么阶段？（短文本 · 必填）
+
+3. 你当前在「增长 / 获客 / 分发 / 变现」上最大的卡点是什么？（长文本 · 必填）
+
+4. 你是否愿意在后半场「增长诊所」上台展示你的项目并请大家一起拆解增长？（每人 10 分钟展示 + 3 分钟讨论，无需 PPT）（单选 · 必填）
+   选项：愿意，我想带项目上台诊断 / 先听嘉宾分享，本次不上台
+
+5. 项目 / 产品 / 社媒主页链接（短文本 · 选填）</pre>
+      </div>
+
+      <div id="tab-wechat" class="copy-panel">
+        <div class="copy-bar">
+          <span class="sec-note">微信群 / 朋友圈同步转发版</span>
+          <button class="copy-btn" onclick="copyText('text-wechat', this)">一键复制</button>
+        </div>
+<pre id="text-wechat" class="copy-text">【新加坡 + 线上｜OPC 同行社 AI Builders Meetup Vol.03：增长专场】
+
+上一期 Vol.02，新加坡 18 位 Builder 现场展示了 11 个 AI 项目，聊下来大家共同的卡点只有一个：产品做出来了，但怎么获客、怎么增长？
+
+所以 Vol.03 我们专场聊「增长」！
+首次采用【新加坡线下 + 国内飞书会议线上】双端联动：
+▪️ 前半场（线上 + 线下同步）：4 位一线实战嘉宾分享增长经验 + 现场 Q&A
+▪️ 后半场（新加坡线下专属）：本地 Builder 增长诊所 + 自由交流
+
+🗓 12 月 26 日（周六）[待定：下午/上午]
+📍 新加坡线下（场地确认后同步）+ 国内飞书会议
+🎟 免费｜中文为主｜申请审核制
+
+联合主办：OPC 同行社新加坡 × Knock
+场地支持：HaoHaoGuo × dada consultants
+
+新加坡线下报名：［填入 Luma 链接］
+（也欢迎推荐做增长的实战嘉宾和正在做 AI 产品的朋友！）
+
+独立创造，并肩同行。</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>OPC 同行社新加坡 × Knock · Vol.03 内部筹备同步页</span>
+    <span>内容持续更新中 · 2026-12-11</span>
+  </footer>
+</main>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="封面放大预览">
+</div>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.copy-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+  function copyText(id, btn) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.innerText;
+      btn.innerText = '已复制';
+      setTimeout(() => btn.innerText = orig, 1600);
+    });
+  }
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
